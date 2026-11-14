@@ -239,16 +239,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="wrap hero-grid">
     <div>
       <p class="eyebrow">Microbiologist · Enthusiastic researcher</p>
-      <h1>Raf Son Jany Rafad<br><em>reading microbes through their genomes.</em></h1>
+      <h1>Raf Son Jany Rafad</h1>
       <p class="intro">I use whole-genome sequencing, metagenomics and structural bioinformatics to study antimicrobial-resistant bacteria and the protein interactions behind disease.</p>
       <div class="cta">
         <a class="btn primary" href="#publications">View publications</a>
         <a class="btn" href="https://scholar.google.com/citations?user=2KoAAiwAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
       </div>
       <dl class="record">
-        <dt>Affiliation</dt><dd>Jashore University of Science and Technology, Bangladesh</dd>
-        <dt>Degree</dt><dd>B.Sc. in Microbiology, CGPA 3.70 / 4.00</dd>
-        <dt>Lab</dt><dd>Microbial Biodiversity and Bioinformatics Laboratory, JUST</dd>
+        <dt>affiliation</dt><dd>Microbial Biodiversity and Bioinformatics Laboratory, JUST</dd>
+        <dt>degree</dt><dd>B.Sc. in Microbiology, CGPA 3.70 / 4.00</dd>
+        <dt>based_in</dt><dd>Jashore, Bangladesh</dd>
       </dl>
     </div>
     <figure class="portrait" style="margin:0">
@@ -299,7 +299,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         <div class="tools"><span>Filtlong</span><span>Flye</span><span>BUSCO</span><span>Prokka</span><span>Roary</span><span>ggCaller</span><span>pyANI</span><span>FastQC</span><span>MultiQC</span><span>Trimmomatic</span><span>QIIME 2</span></div>
       </article>
       <article class="area">
-        <h3>Structural Proteomics</h3>
+        <h3>Structural bioinformatics</h3>
         <p>Predicting how missense mutations change protein stability and protein–protein binding, using modelling, docking and binding-affinity estimation.</p>
         <div class="tools"><span>PyMOL</span><span>UCSF Chimera</span><span>AutoDock Vina</span><span>Maestro</span><span>HADDOCK</span><span>MEGA 12</span></div>
       </article>
@@ -310,7 +310,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       </article>
       <article class="area">
         <h3>Microbiological expertise</h3>
-        <p>Hands-on laboratory microbiology, from culturing and biochemical testing to identifying presumptive bacteria and molecular identification through PCR after DNA/RNA extraction.</p>
+        <p>Hands-on laboratory microbiology, from culturing and identifying bacteria to testing antibiotic susceptibility and preparing nucleic acids for molecular work.</p>
         <div class="tools"><span>Bacterial culture</span><span>Antimicrobial susceptibility testing</span><span>Biochemical identification</span><span>DNA/RNA extraction</span><span>PCR</span></div>
       </article>
     </div>
@@ -553,4 +553,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
   var cb=document.getElementById("copy-email");
   cb.onclick=function(){
-    var done=function(){cb.textContent="Copied";setTimeout(function(){cb.textConte
+    var done=function(){cb.textContent="Copied";setTimeout(function(){cb.textContent="Copy email"},1600)};
+    try{navigator.clipboard.writeText("rsjrafad@gmail.com").then(done,function(){cb.textContent="rsjrafad@gmail.com"});}catch(err){cb.textContent="rsjrafad@gmail.com"}
+  };
+})();
+</script>
+</body>
+</html>
