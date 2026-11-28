@@ -209,13 +209,6 @@ figcaption{font:500 12.5px/1.4 var(--f-display);color:var(--muted);margin-top:8p
 .course button{margin-top:auto;align-self:start;font:700 13px/1 var(--f-display);color:var(--ink);background:var(--amber);border:0;border-radius:10px;padding:10px 14px;cursor:pointer}
 .course button:hover{background:var(--coral)}
 .course .spacer{height:10px}
-.certs-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:56px;margin-bottom:16px}
-.certs-head h3{font-size:22px}
-.certs-head span{font:700 13px/1 var(--f-display);color:var(--muted)}
-.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.certs button{padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in}
-.certs img{width:100%;aspect-ratio:1.42;object-fit:cover;transition:transform .4s}
-.certs button:hover img{transform:scale(1.04)}
 
 /* gallery */
 .gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:14px}
@@ -258,7 +251,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (max-width: 1000px){
   .steps{grid-template-columns:repeat(3,1fr)}
   .solutions,.courses{grid-template-columns:1fr 1fr}
-  .certs{grid-template-columns:repeat(4,1fr)}
 }
 @media (max-width: 900px){
   .hero-grid,.feature,.lab,.contact-grid{grid-template-columns:1fr;gap:40px}
@@ -293,7 +285,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .framework,.solutions,.courses,.talks{grid-template-columns:1fr}
   .promo .card{grid-template-columns:110px 1fr}
   .row{grid-template-columns:1fr;gap:4px}
-  .certs{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px}
   .gallery button{grid-column:span 1!important;grid-row:span 2!important}
   .gallery .g1,.gallery .g6,.gallery .g7{grid-column:span 2!important}
@@ -531,8 +522,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <article class="card course"><p class="d">Dec 2024 – Feb 2025</p><h3>Data Analysis with Python (80 hours)</h3><p>EDGE Project, Bangladesh Computer Council, ICT Division · Department of CSE, JUST</p><div class="spacer"></div><button type="button" data-lb="images/cert-edge-python.jpg" data-cap="Data Analysis with Python, EDGE Project, Dec 2024 – Feb 2025">Certificate</button></article>
       <article class="card course"><p class="d">15–16 Jun 2023</p><h3>Introduction to Genomic Study: A Next Generation Sequencing Approach</h3><p>Hands-on training · MDBL-403, Department of Microbiology, JUST</p><div class="spacer"></div><button type="button" data-lb="images/cert-ngs-intro.jpg" data-cap="Introduction to Genomic Study: A Next Generation Sequencing (NGS) Approach, JUST, 15–16 June 2023">Certificate</button></article>
     </div>
-    <div class="certs-head"><h3>Certificates and awards</h3><span>n=14</span></div>
-    <div class="certs" id="cert-grid"></div>
   </div>
 </section>
 
@@ -592,38 +581,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 
 <script>
 (function(){
-  var certs=[
-    ["cert-golden-heart","Golden Heart Award 2025, JUST Blood Bank"],
-    ["cert-molecular-techniques","Workshop on Advanced Molecular Techniques, JUST, 2026"],
-    ["cert-microscopy","Workshop on Advanced Microscopy, JUST, 2026"],
-    ["cert-imls-poster","Poster presentation, 1st National Conference on Innovations in Molecular Life Science"],
-    ["cert-pharma-conference","National Pharma Conference on Bridging Research and Practice, 19 July 2025"],
-    ["cert-biopc-cadd","Computer Aided Drug and Vaccine Design, BioPC, 2025"],
-    ["cert-biopc-spss","Learn KoboToolbox and SPSS, BioPC, 2025"],
-    ["cert-biomac-scrna","Single-Cell Genomics Data Analysis (scRNA-seq), BioMac Lab, 2025"],
-    ["cert-biomac-genome","Bacterial Genome Assembly and Comparative Genomics, BioMac Lab, 2025"],
-    ["cert-biomac-metagenomics","Metagenomics Data Analysis, BioMac Lab, 2025"],
-    ["cert-edge-python","Data Analysis with Python, EDGE Project, 2024–25"],
-    ["cert-ngs-intro","Introduction to Genomic Study: A Next Generation Sequencing Approach, JUST, 2023"],
-    ["role-dawn","Dawn of Bioinformatics campus coordinator, 2025"],
-    ["role-panacea","Panacea Research Center campus ambassador"]
-  ];
-  var grid=document.getElementById("cert-grid");
-  certs.forEach(function(c){
-    var b=document.createElement("button");b.type="button";
-    b.setAttribute("data-lb","images/"+c[0]+".jpg");b.setAttribute("data-cap",c[1]);
-    b.setAttribute("data-group","certs");
-    var i=document.createElement("img");i.src="images/"+c[0]+".jpg";i.alt=c[1];i.loading="lazy";
-    b.appendChild(i);grid.appendChild(b);
-  });
-
   var lb=document.getElementById("lb"),img=document.getElementById("lb-img"),cap=document.getElementById("lb-cap");
   var list=[],idx=0,last=null;
   function show(i){idx=(i+list.length)%list.length;var el=list[idx];img.src=el.getAttribute("data-lb");img.alt=el.getAttribute("data-cap");cap.textContent=el.getAttribute("data-cap");}
   function open(el){
-    var scope=el.getAttribute("data-group")==="certs"?document.getElementById("cert-grid"):el.closest("section");
-    list=Array.prototype.slice.call(scope.querySelectorAll("[data-lb]"));
-    if(el.getAttribute("data-group")!=="certs")list=list.filter(function(x){return x.getAttribute("data-group")!=="certs"});
+    list=Array.prototype.slice.call(el.closest("section").querySelectorAll("[data-lb]"));
     last=el;lb.hidden=false;show(list.indexOf(el));document.getElementById("lb-x").focus();
   }
   function close(){lb.hidden=true;img.removeAttribute("src");if(last)last.focus();}
